@@ -1,0 +1,58 @@
+/**
+ * ============================================================
+ * 全局样式 (app/globals.css)
+ * ============================================================
+ *
+ * 包含：
+ * 1. Tailwind CSS 三件套指令
+ * 2. CSS 自定义属性（主题色变量）
+ * 3. 全局 body 样式
+ * 4. 滚动条自定义样式
+ *
+ * 注意：此文件在 layout.tsx 中通过 import 引入，
+ * Next.js 会自动将其注入到所有页面。
+ */
+
+/* Tailwind CSS 三件套 */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* CSS 自定义属性：定义主题色变量 */
+:root {
+  --foreground-rgb: 255, 255, 255;           /* 文字颜色：白色 */
+  --background-start-rgb: 17, 24, 39;        /* 背景起始色：深灰 */
+  --background-end-rgb: 31, 41, 55;          /* 背景结束色：稍浅灰 */
+}
+
+/* 全局 body 样式 */
+body {
+  color: rgb(var(--foreground-rgb));
+  background: linear-gradient(
+      to bottom,
+      transparent,
+      rgb(var(--background-end-rgb))
+    )
+    rgb(var(--background-start-rgb));
+  min-height: 100vh;
+}
+
+/* 禁用移动端点击高亮（蓝色闪光） */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* 自定义滚动条样式 */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #4b5563;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #6b7280;
+}
